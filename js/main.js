@@ -567,11 +567,26 @@ function getSVGIcon(name) {
 
 // ===== DOCUMENT READY =====
 document.addEventListener('DOMContentLoaded', () => {
-    initNeuralCanvas();
-    initAudio();
+    try {
+        initNeuralCanvas();
+    } catch(e) { console.log('Canvas error:', e); }
+    
+    try {
+        initAudio();
+    } catch(e) { console.log('Audio error:', e); }
+    
     initLoading();
     initJarvisChat();
 });
+
+// Fallback - скрыть загрузку через 5 секунд в любом случае
+setTimeout(() => {
+    const loading = document.getElementById('loading');
+    if (loading && !loading.classList.contains('hidden')) {
+        loading.classList.add('hidden');
+        initPage();
+    }
+}, 5000);
 
 // Export for global access
 window.calcROI = calcROI;
